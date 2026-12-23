@@ -1,0 +1,35 @@
+name: Deploy Express News Website
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Deploy to VPS over SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          port: ${{ secrets.VPS_PORT }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -euo pipefail
+            cd /var/www/express.durcbd.com
+
+            git fetch origin main
+            git reset --hard origin/main
+
+            # Install PHP dependencies for production
+            composer install --no-dev --optimize-autoloader --no-interaction
+
+            # Clear and rebuild Laravel caches
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
