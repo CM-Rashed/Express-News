@@ -1,9 +1,62 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+@source "../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php";
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+@layer base {
+    html {
+        font-family: "Hind Siliguri", system-ui, -apple-system, sans-serif;
+        overflow-x: hidden;
+    }
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    .font-editorial {
+        font-family: "Noto Serif Bengali", "Hind Siliguri", Georgia, serif;
+    }
+}
+
+/* Hide scrollbars on horizontal category strip while keeping touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Cold glass/editorial sheen */
+.cold-sheen {
+    background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.28) 50%,
+        transparent 65%
+    );
+    transform: translateX(-140%);
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .cold-sheen {
+    transform: translateX(140%);
+}
+
+/* Breaking ticker motion */
+@keyframes ticker-scroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-50%); }
+}
+.animate-ticker {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 28s linear infinite;
+}
+.ticker-wrap:hover .animate-ticker {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-ticker,
+    .cold-sheen {
+        animation: none !important;
+        transition: none !important;
+    }
 }
